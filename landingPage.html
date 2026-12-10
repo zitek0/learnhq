@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnHQ | Learn, teach and grow with video courses</title>
+  <meta name="description" content="LearnHQ is the marketplace where students find and buy video courses and teachers upload, build and sell their own." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700;1,800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/landingPage.css" />
+</head>
+<body>
+  <!-- ================= SVG ICON SPRITE ================= -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2V17h5v-1c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v4H8v-4h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3Zm0 4H6v1a2 2 0 0 0 1.1 1.8A5 5 0 0 1 7 9V7Zm10 0v2c0 .3 0 .5-.1.8A2 2 0 0 0 18 8V7h-1Z"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 8 6l4 12M5.4 14h5.2M16 6v12"/></symbol>
+    <symbol id="i-ai-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5l2.3 1.7 2.9-.2.9 2.7 2.4 1.6-.9 2.7.9 2.7-2.4 1.6-.9 2.7-2.9-.2L12 21.5l-2.3-1.7-2.9.2-.9-2.7-2.4-1.6.9-2.7-.9-2.7 2.4-1.6.9-2.7 2.9.2L12 2.5Z"/><path d="m8.3 14.5 1.8-5h.8l1.8 5M8.9 13h2.9M15 9.5v5" stroke-linecap="round"/></symbol>
+    <symbol id="i-js" viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="11" font-weight="500" fill="currentColor">JS</text></symbol>
+    <symbol id="i-llm" viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="currentColor">AI</text></symbol>
+    <symbol id="i-vibe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6 1.2 0 2.3.3 3.2.9M17.5 12.5l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8.8-1.8ZM18 3.5l.5 1 1 .5-1 .5-.5 1-.5-1-1-.5 1-.5.5-1Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8L12 2.6Z"/></symbol>
+    <symbol id="i-star-o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3.8 2.5 5.1 5.6.7-4.1 3.9 1.1 5.6L12 16.4l-5.1 2.7L8 13.5 3.9 9.6l5.6-.7L12 3.8Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-chev-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 5C7.3 5 9 7 9 9.7c0 4-2.8 7.4-6.4 9l-.8-1.4c2-1 3.4-2.6 3.8-4.4A4 4 0 0 1 1 9.1C1 6.8 2.6 5 4.5 5Zm11 0c2.8 0 4.5 2 4.5 4.7 0 4-2.8 7.4-6.4 9l-.8-1.4c2-1 3.4-2.6 3.8-4.4A4 4 0 0 1 12 9.1C12 6.8 13.6 5 15.5 5Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6l-7-3Z"/></symbol>
+    <symbol id="i-infinity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4Zm0 0c2 2.7 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.3-5.5 4Z"/></symbol>
+    <symbol id="i-cert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M7 8h6M7 11h4"/><circle cx="16.5" cy="12" r="2.3"/><path d="m15.3 14 -.8 5 2-1 2 1-.8-5"/></symbol>
+    <symbol id="i-devices" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10.5 18h3"/><circle cx="12" cy="11" r="3"/><path d="m11.2 10 1.8 1-1.8 1v-2Z" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" stroke-linecap="round"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.8-2.2 3.2-2.2s2.6.8 3.2 2.2M15 10h3M15 13h3" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 4.2 13A5 5 0 0 1 12 6.6 5 5 0 0 1 19.8 13L12 20.5Z"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4A20 20 0 0 0 14.3 4c-2.2 0-3.8 1.4-3.8 3.9v2.6H8v3h2.5V21h3Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1.8 6.8V18h2.6V9.8H5.8Zm1.3-4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm3.2 4V18h2.6v-4.3c0-1.1.2-2.2 1.6-2.2 1.4 0 1.4 1.3 1.4 2.3V18h2.6v-4.7c0-2.3-.5-4-3.2-4-1.3 0-2.1.7-2.5 1.3V9.8h-2.5Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12c0 1.6.1 3.2.4 4.8.2.9.9 1.6 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.3-1.6.4-3.2.4-4.8 0-1.6-.1-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8a4.9 4.9 0 0 0-4.1 2.5c-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-4.3ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></symbol>
+    <symbol id="i-gplay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4.5 3.2v17.6c0 .5.5.8.9.5L20 13a1.2 1.2 0 0 0 0-2L5.4 2.7c-.4-.3-.9 0-.9.5ZM4.8 3l10.6 10.6M4.8 21 15.4 10.4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="currentColor"/><path d="M12 10v20h11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 14.5v9.5l8-4.75-8-4.75Z" fill="#F59E0B"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= HEADER / NAV ================= -->
+  <header class="site-header" id="top">
+    <div class="nav container-wide">
+      <a href="#top" class="nav__logo" aria-label="LearnHQ home">
+        <svg class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg>
+      </a>
+
+      <form class="search nav__search" role="search" action="#" data-search="courses">
+        <label for="nav-search" class="sr-only">Search for anything</label>
+        <svg class="search__icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="nav-search" type="search" placeholder="Search for anything" autocomplete="off" />
+      </form>
+
+      <nav class="nav__menu" id="nav-menu" aria-label="Main">
+        <form class="search nav__search nav__search--mobile" role="search" action="#" data-search="courses">
+          <label for="nav-search-mobile" class="sr-only">Search for anything</label>
+          <svg class="search__icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="nav-search-mobile" type="search" placeholder="Search for anything" autocomplete="off" />
+        </form>
+        <ul class="nav__links">
+          <li><a href="#trending">Find Courses</a></li>
+          <li><a href="#why">LearnHQ Plans</a></li>
+          <li><a href="#journey">Teach on LearnHQ</a></li>
+          <li><a href="#reviews">Communities</a></li>
+        </ul>
+        <div class="nav__actions">
+          <a href="login.html" class="btn btn--outline btn--sm">Log in</a>
+          <a href="signUp.html" class="btn btn--primary btn--sm">Sign up</a>
+          <a href="#footer-settings" class="icon-btn" aria-label="Language and currency">
+            <svg aria-hidden="true"><use href="#i-globe"/></svg>
+          </a>
+        </div>
+      </nav>
+
+      <button class="nav__toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Open menu">
+        <svg class="nav__toggle-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="nav__toggle-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <h1 class="hero__title">Deploy tech <span class="hero__highlight">initiatives</span> faster with teams you know are ready</h1>
+          <p class="hero__lead">Build workforce capability for AI, security, and cloud across your business priorities.</p>
+          <p class="hero__point">
+            <span class="icon-circle"><svg aria-hidden="true"><use href="#i-bulb"/></svg></span>
+            Upskill with hands-on practice
+          </p>
+          <div class="hero__ctas">
+            <a href="#trending" class="btn btn--primary">Browse Courses</a>
+            <a href="#skills" class="btn btn--outline" data-goto-tab="ai">Learn AI</a>
+          </div>
+        </div>
+
+        <!-- <div class="hero__media">
+          <div class="placeholder placeholder--hero" role="img" aria-label="Learners collaborating on a LearnHQ course">
+            <span class="placeholder__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+          </div>
+        </div> -->
+
+
+        <div class="hero__media">
+          <video class="hero__video" autoplay muted loop playsinline controls>
+            <source src="images_videos/hero_video.mp4" type="video/mp4">
+            Your browser does not support HTML video.
+          </video>
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- ================= TRENDING COURSES ================= -->
+    <section class="section section--trending" id="trending" aria-labelledby="trending-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="trending-title">Trending Courses</h2>
+          <div class="carousel-controls" aria-label="Scroll trending courses">
+            <button class="carousel-btn" type="button" data-carousel-prev="trending-track" aria-label="Previous courses"><svg aria-hidden="true"><use href="#i-chev-left"/></svg></button>
+            <button class="carousel-btn" type="button" data-carousel-next="trending-track" aria-label="Next courses"><svg aria-hidden="true"><use href="#i-chev-right"/></svg></button>
+          </div>
+        </div>
+        <div class="carousel" >
+          <ul class="carousel__track" id="trending-track" data-render="trending" tabindex="0" aria-label="Trending courses"></ul>
+        </div>
+        <p class="empty-note" id="course-search-note" hidden></p>
+      </div>
+    </section>
+
+    <!-- ================= WHY LEARNHQ ================= -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="why">
+          <div class="why__copy">
+            <h2 class="why__title" id="why-title">Why LearnHQ?</h2>
+            <ul class="why__list">
+              <li><span class="icon-circle"><svg aria-hidden="true"><use href="#i-bulb"/></svg></span><span><strong>Learn</strong> AI and more</span></li>
+              <li><span class="icon-circle"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span><span><strong>Prep</strong> for a certification</span></li>
+              <li><span class="icon-circle"><svg aria-hidden="true"><use href="#i-cap"/></svg></span><span><strong>Practice</strong> with expert teachers</span></li>
+              <li><span class="icon-circle"><svg aria-hidden="true"><use href="#i-ai"/></svg></span><span><strong>Advance</strong> your career</span></li>
+            </ul>
+            <a href="#register" class="btn btn--primary btn--wide">Learn More</a>
+            <p class="why__note">Starting at ₦7,500/month</p>
+          </div>
+          <div class="why__media">
+            <div class="placeholder placeholder--why" role="img" aria-label="A student learning on LearnHQ">
+              <span class="placeholder__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS TABS ================= -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section-title" id="skills-title">Skills to transform your career and life</h2>
+        <p class="section-sub">From critical skills to technical topics, LearnHQ supports your professional development.</p>
+
+        <div class="tabs" role="tablist" aria-label="Skill categories">
+          <button class="tab is-active" role="tab" id="tab-ai" aria-controls="skills-panel" aria-selected="true" data-tab="ai">Artificial Intelligence (AI)</button>
+          <button class="tab" role="tab" id="tab-python" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-tab="python">Python</button>
+          <button class="tab" role="tab" id="tab-excel" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-tab="excel">Microsoft Excel</button>
+          <button class="tab" role="tab" id="tab-marketing" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-tab="marketing">Digital Marketing</button>
+          <button class="tab" role="tab" id="tab-agentic" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-tab="agentic">Agentic AI</button>
+          <button class="tab" role="tab" id="tab-aws" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-tab="aws">Amazon AWS</button>
+          <span class="tabs__indicator" aria-hidden="true"></span>
+        </div>
+
+        <div class="tab-panel" id="skills-panel" role="tabpanel" aria-labelledby="tab-ai">
+          <div class="carousel">
+            <button class="carousel-btn carousel-btn--float carousel-btn--left" type="button" data-carousel-prev="skills-track" aria-label="Previous courses"><svg aria-hidden="true"><use href="#i-chev-left"/></svg></button>
+            <ul class="carousel__track" id="skills-track" tabindex="0" aria-label="Courses for the selected skill"></ul>
+            <button class="carousel-btn carousel-btn--float carousel-btn--right" type="button" data-carousel-next="skills-track" aria-label="Next courses"><svg aria-hidden="true"><use href="#i-chev-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= IN-DEMAND SKILLS ================= -->
+    <section class="section section--tight" aria-labelledby="demand-title">
+      <div class="container">
+        <h2 class="section-title" id="demand-title">Learn the most in-demand skills</h2>
+        <ul class="skill-grid">
+          <li><a href="#trending" class="skill-link" data-query="AI"><svg class="skill-link__icon" aria-hidden="true"><use href="#i-ai-badge"/></svg><span>Artificial Intelligence</span><svg class="skill-link__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+          <li><a href="#trending" class="skill-link" data-query="JavaScript"><svg class="skill-link__icon" aria-hidden="true"><use href="#i-js"/></svg><span>JavaScript</span><svg class="skill-link__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+          <li><a href="#trending" class="skill-link" data-query="Vibe Coding"><svg class="skill-link__icon" aria-hidden="true"><use href="#i-vibe"/></svg><span>Vibe Coding</span><svg class="skill-link__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+          <li><a href="#trending" class="skill-link" data-query="Next.js"><svg class="skill-link__icon" aria-hidden="true"><use href="#i-js"/></svg><span>Next.js</span><svg class="skill-link__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+          <li><a href="#trending" class="skill-link" data-query="LLM"><svg class="skill-link__icon" aria-hidden="true"><use href="#i-llm"/></svg><span>LLMs</span><svg class="skill-link__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+          <li><a href="#trending" class="skill-link" data-query="Node.js"><svg class="skill-link__icon" aria-hidden="true"><use href="#i-js"/></svg><span>Node.js</span><svg class="skill-link__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= STATS BAND ================= -->
+    <section class="section section--tight" aria-labelledby="stats-title">
+      <div class="container">
+        <div class="stats">
+          <h2 class="stats__title" id="stats-title">Learn something new with LearnHQ</h2>
+          <p class="stats__sub">LearnHQ helps learners around the world grow their skills and careers. Join our learning community today!</p>
+          <ul class="stats__grid">
+            <li><strong class="stats__num">1M</strong><p>global learners, in nearly every industry, are upskilling with LearnHQ.</p></li>
+            <li><strong class="stats__num">84%</strong><p>of LearnHQ learners have seen professional growth after earning a certificate.</p></li>
+            <li><strong class="stats__num">140K</strong><p>professionals have had their lives changed through Executive Education.</p></li>
+            <li><strong class="stats__num">41K</strong><p>LearnHQ learners have already found their degree program this year.</p></li>
+          </ul>
+          <a href="#trending" class="stats__link">Explore courses and degrees today</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="section" id="reviews" aria-label="Learner reviews">
+      <div class="container">
+        <div class="reviews-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter reviews">
+            <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All Reviews</button>
+            <button class="chip" type="button" data-filter="5" aria-pressed="false">5 Stars</button>
+            <button class="chip" type="button" data-filter="flagged" aria-pressed="false">Flagged</button>
+          </div>
+          <div class="reviews-toolbar__right">
+            <label for="review-sort" class="sr-only">Sort reviews</label>
+            <div class="select-wrap">
+              <select id="review-sort" class="select">
+                <option value="recent">Most Recent</option>
+                <option value="oldest">Oldest</option>
+                <option value="highest">Highest Rated</option>
+                <option value="lowest">Lowest Rated</option>
+              </select>
+            </div>
+            <button class="btn btn--outline btn--sm btn--icon" type="button" id="write-review-btn">
+              <svg aria-hidden="true"><use href="#i-plus"/></svg> Write a Review
+            </button>
+          </div>
+        </div>
+
+        <form class="search search--outline" role="search" action="#" id="review-search-form">
+          <label for="review-search" class="sr-only">Search reviews</label>
+          <svg class="search__icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="review-search" type="search" placeholder="Search for anything" autocomplete="off" />
+        </form>
+
+        <div class="carousel carousel--reviews">
+          <button class="carousel-btn carousel-btn--float carousel-btn--left" type="button" data-carousel-prev="reviews-track" aria-label="Previous reviews"><svg aria-hidden="true"><use href="#i-chev-left"/></svg></button>
+          <ul class="carousel__track" id="reviews-track" tabindex="0" aria-label="Reviews" aria-live="polite"></ul>
+          <button class="carousel-btn carousel-btn--float carousel-btn--right" type="button" data-carousel-next="reviews-track" aria-label="Next reviews"><svg aria-hidden="true"><use href="#i-chev-right"/></svg></button>
+        </div>
+        <p class="empty-note" id="reviews-empty" hidden>No reviews match your search. Try another word or filter.</p>
+      </div>
+    </section>
+
+    <!-- ================= REGISTER CTA ================= -->
+    <section class="section section--cta" id="register" aria-labelledby="register-title">
+      <div class="container">
+        <div class="cta">
+          <h2 class="cta__title" id="register-title">Register for a free account</h2>
+          <p class="cta__sub">Sign up now.</p>
+          <a href="#journey" class="btn btn--accent btn--wide">Get Started</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <!-- Journey banner -->
+    <div class="journey-wrap" id="journey">
+      <div class="journey">
+        <span class="journey__icon"><svg aria-hidden="true"><use href="#i-cap"/></svg></span>
+        <div class="journey__copy">
+          <h2 class="journey__title">Ready to start your learning journey</h2>
+          <p class="journey__text">Join thousands of learners around the world and build in-demand skills with LearnHQ.</p>
+        </div>
+        <div class="journey__ctas">
+          <a href="#trending" class="btn btn--accent btn--icon">Browse Courses <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a href="#register" class="btn btn--ghost-light btn--icon">Create Free Account <svg aria-hidden="true"><use href="#i-id"/></svg></a>
+        </div>
+        <div class="placeholder placeholder--journey" role="img" aria-label="LearnHQ mobile app preview">
+          <span class="placeholder__play placeholder__play--sm"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+        </div>
+      </div>
+
+      <ul class="features">
+        <li class="feature"><span class="feature__icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><div><h3>30-Day Money-Back Guarantee</h3><p>Learn With Confidence</p></div></li>
+        <li class="feature"><span class="feature__icon"><svg aria-hidden="true"><use href="#i-infinity"/></svg></span><div><h3>Lifetime Access to Courses</h3><p>Learn at Your Own Pace</p></div></li>
+        <li class="feature"><span class="feature__icon"><svg aria-hidden="true"><use href="#i-cert"/></svg></span><div><h3>Certificate of Completion</h3><p>Showcase your achievement</p></div></li>
+        <li class="feature"><span class="feature__icon"><svg aria-hidden="true"><use href="#i-devices"/></svg></span><div><h3>Access on Any Device</h3><p>Learn anywhere, anytime</p></div></li>
+        <li class="feature"><span class="feature__icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><div><h3>Secure &amp; Trusted Platform</h3><p>Your Data is always safe</p></div></li>
+      </ul>
+    </div>
+
+    <div class="container footer">
+      <div class="footer__brand">
+        <a href="#top" class="wordmark" aria-label="LearnHQ home">Learn<span>HQ</span></a>
+        <p class="footer__tagline">Learn. Build. Grow</p>
+        <p class="footer__about">Empowering millions of learners and creators worldwide with practical, career-focused education designed for the future.</p>
+        <ul class="socials">
+          <li><a href="#" aria-label="LearnHQ on Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+          <li><a href="#" aria-label="LearnHQ on X"><svg aria-hidden="true"><use href="#i-x"/></svg></a></li>
+          <li><a href="#" aria-label="LearnHQ on LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+          <li><a href="#" aria-label="LearnHQ on Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="#" aria-label="LearnHQ on YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+        </ul>
+        <hr class="footer__rule" />
+        <h3 class="footer__app-title">Download the LearnHQ App</h3>
+        <p class="footer__app-text">Learn on the go with our mobile app</p>
+        <div class="store-badges">
+          <a href="#" class="store-badge" aria-label="Download on the App Store">
+            <svg aria-hidden="true"><use href="#i-apple"/></svg>
+            <span><small>Download on the</small>App Store</span>
+          </a>
+          <a href="#" class="store-badge" aria-label="Get it on Google Play">
+            <svg aria-hidden="true"><use href="#i-gplay"/></svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__main">
+        <div class="footer__cols">
+          <nav class="footer-col" aria-labelledby="fc-explore">
+            <h3 id="fc-explore" class="footer-col__title footer-col__title--title">Explore</h3>
+            <ul>
+              <li><a href="#trending">Browse Courses</a></li>
+              <li><a href="#skills">Categories</a></li>
+              <li><a href="#trending">Popular Courses</a></li>
+              <li><a href="#">New Courses</a></li>
+              <li><a href="#">Featured Courses</a></li>
+              <li><a href="#">Learning Paths</a></li>
+              <li><a href="#">Certificates</a></li>
+              <li><a href="#">Free Courses</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-labelledby="fc-company">
+            <h3 id="fc-company" class="footer-col__title">Company</h3>
+            <ul>
+              <li><a href="#">About LearnHQ</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#">Affiliate Program</a></li>
+              <li><a href="#">Partners</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-labelledby="fc-support">
+            <h3 id="fc-support" class="footer-col__title">Support</h3>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#reviews">Community</a></li>
+              <li><a href="#">Report a Problem</a></li>
+              <li><a href="#">Accessibility</a></li>
+              <li><a href="#">Refund Policy</a></li>
+              <li><a href="#">System Status</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-labelledby="fc-creators">
+            <h3 id="fc-creators" class="footer-col__title">For Creators</h3>
+            <ul>
+              <li><a href="#trending">Browse Courses</a></li>
+              <li><a href="#journey">Become an Instructor</a></li>
+              <li><a href="#">Creator Resources</a></li>
+              <li><a href="#">Teaching Center</a></li>
+              <li><a href="#">Payout Information</a></li>
+              <li><a href="#">Course Guidelines</a></li>
+              <li><a href="#">Creator Community</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-labelledby="fc-resources">
+            <h3 id="fc-resources" class="footer-col__title">Resources</h3>
+            <ul>
+              <li><a href="#">Learning Roadmaps</a></li>
+              <li><a href="#">Coding Challenges</a></li>
+              <li><a href="#">Project Tutorials</a></li>
+              <li><a href="#">Career Guides</a></li>
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">Developer API</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-labelledby="fc-legal">
+            <h3 id="fc-legal" class="footer-col__title">Legal</h3>
+            <ul>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+              <li><a href="#">Copyright Policy</a></li>
+              <li><a href="#">Instructor Agreement</a></li>
+              <li><a href="#">Student Agreement</a></li>
+              <li><a href="#">Code of Conduct</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <hr class="footer__divider" />
+
+        <div class="footer__extras">
+          <div class="categories-box">
+            <h3 class="categories-box__title">Popular Categories</h3>
+            <ul class="categories-box__list">
+              <li><a href="#">Web Development</a></li>
+              <li><a href="#">Business</a></li>
+              <li><a href="#">Cybersecurity</a></li>
+              <li><a href="#skills" data-goto-tab="ai">Artificial Intelligence</a></li>
+              <li><a href="#">Mobile Development</a></li>
+              <li><a href="#skills" data-goto-tab="marketing">Marketing</a></li>
+              <li><a href="#skills" data-goto-tab="aws">Cloud &amp; DevOps</a></li>
+              <li><a href="#skills" data-goto-tab="python">Data Science</a></li>
+              <li><a href="#">UI/UX Design</a></li>
+              <li><a href="#">Graphic Design</a></li>
+            </ul>
+            <a href="#skills" class="btn btn--outline btn--xs">View All Categories</a>
+          </div>
+
+          <div class="newsletter">
+            <h3 class="newsletter__title">Stay Updated with LearnHQ</h3>
+            <p class="newsletter__text">Get the latest courses, learning tips, and exclusive offers delivered to your inbox.</p>
+            <form class="newsletter__form" id="newsletter-form" novalidate>
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input type="email" id="newsletter-email" name="email" placeholder="Enter your email address" autocomplete="email" aria-describedby="newsletter-msg" />
+              <button type="submit" class="btn btn--primary btn--sm">Subscribe</button>
+            </form>
+            <p class="newsletter__msg" id="newsletter-msg" role="status" aria-live="polite"></p>
+            <p class="newsletter__privacy">We respect your privacy. Unsubscribe anytime.</p>
+          </div>
+
+          <div class="settings" id="footer-settings">
+            <div class="settings__col">
+              <label class="settings__label" for="lang-select">Language</label>
+              <div class="select-wrap select-wrap--globe">
+                <svg aria-hidden="true"><use href="#i-globe"/></svg>
+                <select id="lang-select" class="select select--setting">
+                  <option value="en">English</option>
+                  <option value="fr">Français</option>
+                  <option value="yo">Yorùbá</option>
+                  <option value="ha">Hausa</option>
+                  <option value="ig">Igbo</option>
+                </select>
+              </div>
+              <div class="trust">
+                <svg aria-hidden="true"><use href="#i-lock"/></svg>
+                <div><strong>SSL Secured</strong><span>Your data is protected</span></div>
+              </div>
+            </div>
+            <div class="settings__col">
+              <label class="settings__label" for="currency-select">Currency</label>
+              <div class="select-wrap select-wrap--globe">
+                <svg aria-hidden="true"><use href="#i-globe"/></svg>
+                <select id="currency-select" class="select select--setting">
+                  <option value="NGN">NGN</option>
+                  <option value="USD">USD</option>
+                  <option value="GBP">GBP</option>
+                  <option value="GHS">GHS</option>
+                  <option value="KES">KES</option>
+                </select>
+              </div>
+              <div class="trust">
+                <svg aria-hidden="true"><use href="#i-shield"/></svg>
+                <div><strong>Trusted by</strong><span>250,000+ Learners</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom container-wide">
+      <p>&copy; <span id="year">2026</span> LearnHQ Technologies Ltd. All rights reserved.</p>
+      <p>Made with <svg class="heart" aria-label="love" role="img"><use href="#i-heart"/></svg> for lifelong learners</p>
+      <ul class="footer-bottom__links">
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ================= WRITE A REVIEW DIALOG ================= -->
+  <dialog class="dialog" id="review-dialog" aria-labelledby="review-dialog-title">
+    <form method="dialog" class="dialog__form" id="review-form" novalidate>
+      <div class="dialog__head">
+        <h2 id="review-dialog-title">Write a Review</h2>
+        <button type="button" class="icon-btn icon-btn--plain" data-close-dialog aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <label class="field">
+        <span>Your name</span>
+        <input type="text" name="name" required maxlength="40" placeholder="e.g. Amaka O." />
+      </label>
+      <label class="field">
+        <span>Course or programme</span>
+        <input type="text" name="role" maxlength="60" placeholder="e.g. AI Essentials graduate" />
+      </label>
+      <fieldset class="field field--rating">
+        <legend>Your rating</legend>
+        <div class="rating-input">
+          <input type="radio" id="r5" name="rating" value="5" checked /><label for="r5" title="5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only">5 stars</span></label>
+          <input type="radio" id="r4" name="rating" value="4" /><label for="r4" title="4 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only">4 stars</span></label>
+          <input type="radio" id="r3" name="rating" value="3" /><label for="r3" title="3 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only">3 stars</span></label>
+          <input type="radio" id="r2" name="rating" value="2" /><label for="r2" title="2 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only">2 stars</span></label>
+          <input type="radio" id="r1" name="rating" value="1" /><label for="r1" title="1 star"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only">1 star</span></label>
+        </div>
+      </fieldset>
+      <label class="field">
+        <span>Your review</span>
+        <textarea name="text" rows="4" required maxlength="300" placeholder="What did you learn? How did it help you?"></textarea>
+      </label>
+      <p class="field-error" id="review-error" role="alert"></p>
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--outline btn--sm" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn--primary btn--sm" value="submit">Post Review</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="scripts/landingPage.js"></script>
+</body>
+</html>
