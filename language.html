@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose a language | LearnHQ</title>
+  <meta name="description" content="Pick the language you want to use on LearnHQ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/language.css" />
+</head>
+<!--
+  On every other page "Choose a language" opens as a pop-up
+  (header globe or footer Language button), using styles.css
+  and script.js from this folder. This page is the same list
+  on its own, for direct links.
+-->
+<body class="lang-page">
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="currentColor"/><path d="M12 10v20h11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 14.5v9.5l8-4.75-8-4.75Z" fill="#F59E0B"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="lang-page__bar">
+    <a href="../landing/index.html" class="lang-page__logo" aria-label="LearnHQ home">
+      <svg aria-hidden="true"><use href="#i-logo"/></svg>
+    </a>
+    <a href="../landing/index.html" class="lang-page__back" data-lang-back>
+      <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+      Back
+    </a>
+  </header>
+
+  <main class="lang-page__main" id="main">
+    <section class="lang-panel" aria-labelledby="lang-page-title" data-lang-page>
+      <div class="lang-panel__head">
+        <h1 class="lang-panel__title" id="lang-page-title">Choose a language</h1>
+        <a href="../landing/index.html" class="lang-panel__close" aria-label="Close" data-lang-back>
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </a>
+      </div>
+
+      <!-- Filled from the LANGUAGES list in script.js. Without JavaScript, English stays selected. -->
+      <ul class="lang-list" aria-label="Languages">
+        <li><button type="button" class="lang-option" aria-current="true" lang="en">English</button></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="scripts/language.js"></script>
+</body>
+</html>

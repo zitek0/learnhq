@@ -1,0 +1,134 @@
+/* =========================================================
+   LearnHQ | Choose a language
+   Shared by every page: the "Choose a language" pop-up, the
+   footer language button, and the stand-alone language.html.
+   Load AFTER the page's own styles.css.
+   Uses the site's colour variables, with fallbacks so the
+   file also works on its own (language.html).
+   ========================================================= */
+
+/* ---------- Footer "Language" button (replaces the old <select>) ---------- */
+.lang-trigger {
+  display: flex; align-items: center;
+  text-align: left; text-decoration: none; cursor: pointer;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.lang-trigger:focus-visible { outline: 2px solid var(--primary, #047857); outline-offset: 2px; }
+
+/* ---------- Pop-up ---------- */
+.lang-modal {
+  position: fixed; inset: 0; z-index: 400;
+  display: grid; place-items: center; padding: 16px;
+}
+.lang-modal[hidden] { display: none; }
+.lang-modal__backdrop {
+  position: absolute; inset: 0;
+  background: rgba(241, 245, 249, .45);
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+}
+.lang-modal.is-open .lang-modal__backdrop { animation: lang-fade .18s ease-out; }
+.lang-modal.is-open .lang-panel { animation: lang-rise .2s ease-out; }
+
+.lang-panel {
+  position: relative; width: 100%; max-width: 600px;
+  max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 33px 32px 37px;
+  background: var(--white, #fff); color: var(--text, #1f2937);
+  font-family: var(--font-body, "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif);
+  border-radius: var(--radius, 6px);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, .22), 0 2px 6px rgba(15, 23, 42, .06);
+}
+.lang-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lang-panel__title { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--ink, #1e293b); }
+.lang-panel__close {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin: -8px -9px -8px 0;
+  border: 0; border-radius: var(--radius, 6px); background: transparent; color: var(--ink, #1e293b); cursor: pointer;
+}
+.lang-panel__close:hover { background: var(--page, #f5f6fa); }
+.lang-panel__close:focus-visible { outline: 2px solid var(--primary, #047857); outline-offset: 1px; }
+.lang-panel__close svg { width: 20px; height: 20px; }
+
+/* Language list: reads down each column, like the wireframe.
+   script.js places each item so the columns stay even (6, 5, 5, 5). */
+.lang-list {
+  --lang-cols: 4;
+  display: grid; grid-template-columns: repeat(var(--lang-cols), minmax(0, 1fr)); grid-auto-flow: column;
+  column-gap: 8px;
+  margin: 33px 0 0; padding: 0; list-style: none;
+}
+.lang-list li { min-width: 0; }
+.lang-option {
+  display: block; width: 100%; height: 40px; padding: 0 4px;
+  border: 1px solid transparent; border-radius: 4px; background: transparent;
+  font: inherit; font-size: 13px; line-height: 38px; text-align: left; color: var(--text, #1f2937);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+/* Arabic and Persian read right to left, but line up with the rest of the column */
+.lang-option[dir="rtl"] { text-align: left; }
+/* Bengali script draws small next to Latin at the same size */
+.lang-option:lang(bn) { font-size: 15px; }
+.lang-option:hover { background: var(--page, #f5f6fa); color: var(--ink, #1e293b); }
+.lang-option:focus-visible { outline: 2px solid var(--primary, #047857); outline-offset: 1px; }
+.lang-option[aria-current="true"] {
+  border-color: var(--primary, #047857); color: var(--ink, #1e293b); font-weight: 500; background: var(--white, #fff);
+}
+.lang-option[aria-current="true"]:hover { background: var(--primary-50, #ecfdf5); }
+
+.lang-panel__note { margin: 18px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted, #6b7280); }
+
+body.lang-modal-open { overflow: hidden; }
+
+/* Confirmation toast (own element, so it never clashes with a page's toast) */
+.lang-toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 410; transform: translateX(-50%);
+  width: max-content; max-width: calc(100vw - 32px); padding: 12px 18px;
+  border-radius: var(--radius, 6px); background: var(--primary-deep, #1e293b); color: #fff;
+  font-family: var(--font-body, "Poppins", system-ui, sans-serif); font-size: 14px; line-height: 1.45;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .25);
+}
+.lang-toast[hidden] { display: none; }
+
+@keyframes lang-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lang-rise { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .lang-modal.is-open .lang-modal__backdrop, .lang-modal.is-open .lang-panel { animation: none; }
+}
+
+/* ---------- Stand-alone page (language.html) ---------- */
+.lang-page {
+  margin: 0; min-height: 100vh;
+  background: var(--page, #f5f6fa);
+  font-family: var(--font-body, "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif);
+  color: var(--text, #1f2937);
+  -webkit-font-smoothing: antialiased;
+}
+.lang-page *, .lang-page *::before, .lang-page *::after { box-sizing: border-box; }
+.lang-page .sprite { display: none; }
+.lang-page__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1440px; margin: 0 auto; padding: 24px 50px;
+}
+.lang-page__logo { display: inline-flex; color: #1e293b; }
+.lang-page__logo svg { width: 40px; height: 40px; }
+.lang-page__logo #i-logo path:last-child, .lang-page #i-logo path:last-child { fill: #34d399; }
+.lang-page__back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 500; color: #047857; text-decoration: none;
+}
+.lang-page__back:hover { color: #065f46; text-decoration: underline; }
+.lang-page__back svg { width: 16px; height: 16px; transform: rotate(180deg); }
+.lang-page__main { display: grid; place-items: center; padding: 40px 16px 80px; }
+.lang-page .lang-panel { max-height: none; overflow: visible; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .lang-list { --lang-cols: 3; }
+}
+@media (max-width: 540px) {
+  .lang-panel { padding: 26px 20px 26px; }
+  .lang-list { --lang-cols: 2; margin-top: 24px; }
+  .lang-option { font-size: 14px; height: 44px; line-height: 42px; }
+  .lang-page__bar { padding: 18px 16px; }
+  .lang-page__main { padding: 16px 12px 48px; }
+}

@@ -1,0 +1,152 @@
+/* =========================================================
+   LearnHQ | Share this course
+   The "Share this course" pop-up on the course page, and the
+   stand-alone share.html. Load AFTER the page's own styles.css.
+   Uses the site's colour variables, with fallbacks so the file
+   also works on its own (share.html).
+   ========================================================= */
+
+/* ---------- Pop-up ---------- */
+.share-modal {
+  position: fixed; inset: 0; z-index: 400;
+  display: grid; place-items: center; padding: 16px;
+}
+.share-modal[hidden] { display: none; }
+.share-modal__backdrop {
+  position: absolute; inset: 0;
+  background: rgba(241, 245, 249, .45);
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+}
+.share-modal.is-open .share-modal__backdrop { animation: share-fade .18s ease-out; }
+.share-modal.is-open .share-panel { animation: share-rise .2s ease-out; }
+
+.share-panel {
+  position: relative; width: 100%; max-width: 600px;
+  max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 25px 35px 30px;
+  background: var(--white, #fff); color: var(--text, #1f2937);
+  font-family: var(--font-body, "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif);
+  border-radius: var(--radius, 6px);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, .22), 0 2px 6px rgba(15, 23, 42, .06);
+}
+.share-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.share-panel__title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--ink, #1e293b); }
+.share-panel__close {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin: -8px -10px -8px 0;
+  border: 0; border-radius: var(--radius, 6px); background: transparent; color: var(--ink, #1e293b); cursor: pointer;
+  text-decoration: none;
+}
+.share-panel__close:hover { background: var(--page, #f5f6fa); }
+.share-panel__close:focus-visible { outline: 2px solid var(--primary, #047857); outline-offset: 1px; }
+.share-panel__close svg { width: 20px; height: 20px; }
+
+/* Course name under the title (screen readers get it in the dialog label too) */
+.share-panel__course {
+  margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted, #6b7280);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+
+/* Link + Copy */
+.share-link { display: flex; gap: 10px; margin-top: 30px; }
+.share-link__input {
+  flex: 1 1 auto; min-width: 0; height: 40px; padding: 0 20px;
+  border: 1px solid var(--line-strong, #b8bdcc); border-radius: 0; background: var(--white, #fff);
+  font: inherit; font-size: 13px; color: var(--text, #1f2937);
+  text-overflow: ellipsis;
+}
+.share-link__input:focus { outline: none; border-color: var(--primary, #047857); box-shadow: 0 0 0 3px var(--ring, rgba(4, 120, 87, .2)); }
+.share-link__copy {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 80px; height: 40px; padding: 0 18px;
+  border: 0; border-radius: 0; background: var(--primary, #047857); color: #fff;
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: background-color .15s;
+}
+.share-link__copy:hover { background: var(--primary-hover, #065f46); }
+.share-link__copy:focus-visible { outline: 2px solid var(--primary, #047857); outline-offset: 2px; }
+.share-link__copy svg { width: 14px; height: 14px; display: none; }
+.share-link__copy.is-copied { background: var(--primary-dark, #064e3b); }
+.share-link__copy.is-copied svg { display: block; }
+
+/* Social buttons */
+.share-social {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 15px;
+  margin: 16px 0 0; padding: 0; list-style: none;
+}
+.share-social__btn {
+  display: grid; place-items: center; width: 32px; height: 32px;
+  border-radius: 50%; background: var(--ink, #1e293b); color: #fff;
+  text-decoration: none; transition: background-color .15s, transform .15s;
+}
+.share-social__btn:hover { background: var(--primary, #047857); transform: translateY(-1px); }
+.share-social__btn:focus-visible { outline: 2px solid var(--primary, #047857); outline-offset: 2px; }
+.share-social__btn svg { width: 15px; height: 15px; }
+
+body.share-modal-open { overflow: hidden; }
+
+/* Toast (own element, so it never clashes with a page's toast) */
+.share-toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 410; transform: translateX(-50%);
+  width: max-content; max-width: calc(100vw - 32px); padding: 12px 18px;
+  border-radius: var(--radius, 6px); background: var(--primary-deep, #1e293b); color: #fff;
+  font-family: var(--font-body, "Poppins", system-ui, sans-serif); font-size: 14px; line-height: 1.45;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .25);
+}
+.share-toast[hidden] { display: none; }
+
+@keyframes share-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes share-rise { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .share-modal.is-open .share-modal__backdrop, .share-modal.is-open .share-panel { animation: none; }
+  .share-social__btn:hover { transform: none; }
+}
+
+/* ---------- Stand-alone page (share.html) ---------- */
+.share-page {
+  margin: 0; min-height: 100vh;
+  background: var(--page, #f5f6fa);
+  font-family: var(--font-body, "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif);
+  color: var(--text, #1f2937);
+  -webkit-font-smoothing: antialiased;
+}
+.share-page *, .share-page *::before, .share-page *::after { box-sizing: border-box; }
+.share-page .sprite { display: none; }
+.share-page__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1440px; margin: 0 auto; padding: 24px 50px;
+}
+.share-page__logo { display: inline-flex; color: #1e293b; }
+.share-page__logo svg { width: 40px; height: 40px; }
+.share-page #i-logo path:last-child { fill: #34d399; }
+.share-page__back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 500; color: #047857; text-decoration: none;
+}
+.share-page__back:hover { color: #065f46; text-decoration: underline; }
+.share-page__back svg { width: 16px; height: 16px; transform: rotate(180deg); }
+.share-page__main { display: grid; grid-template-columns: minmax(0, 600px); justify-content: center; padding: 40px 16px 80px; }
+.share-page .share-panel { max-height: none; overflow: visible; }
+.share-page__noscript { max-width: 600px; text-align: center; font-size: 14px; color: #6b7280; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 540px) {
+  .share-panel { padding: 22px 20px 24px; }
+  .share-link { margin-top: 22px; }
+  .share-link__input { padding: 0 12px; height: 44px; }
+  .share-link__copy { height: 44px; }
+  .share-social { gap: 14px; margin-top: 20px; }
+  .share-social__btn { width: 40px; height: 40px; }
+  .share-social__btn svg { width: 17px; height: 17px; }
+  .share-page__bar { padding: 18px 16px; }
+  .share-page__main { padding: 16px 12px 48px; }
+}
+@media (max-width: 360px) {
+  .share-link { flex-direction: column; }
+  .share-link__copy { width: 100%; }
+}
+
+/* Label for the link box: read by screen readers, not shown */
+.share-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Share this course | LearnHQ</title>
+  <meta name="description" content="Copy the link to a LearnHQ course or share it on Facebook, X, LinkedIn, Instagram or YouTube." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/share.css" />
+</head>
+<!--
+  On the course page "Share this course" opens as a pop-up
+  (the share button next to the wishlist heart, and "Share" in
+  the "Share this course" card), using styles.css and script.js
+  from this folder. This page is the same panel on its own, for
+  direct links: share.html?course=<slug>&title=<course title>
+-->
+<body class="share-page">
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="currentColor"/><path d="M12 10v20h11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 14.5v9.5l8-4.75-8-4.75Z" fill="#F59E0B"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+
+  <header class="share-page__bar">
+    <a href="../landing/index.html" class="share-page__logo" aria-label="LearnHQ home">
+      <svg aria-hidden="true"><use href="#i-logo"/></svg>
+    </a>
+    <a href="../course/course.html" class="share-page__back" data-share-back>
+      <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+      Back to course
+    </a>
+  </header>
+
+  <main class="share-page__main" id="main">
+    <!-- script.js fills in the course link and the share buttons. -->
+    <section class="share-panel" aria-labelledby="share-page-title" data-share-page></section>
+    <noscript>
+      <p class="share-page__noscript">Turn on JavaScript to copy or share this course, or copy the address of the course page from your browser.</p>
+    </noscript>
+  </main>
+
+  <script src="scripts/share.js"></script>
+</body>
+</html>
